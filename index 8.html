@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  Cool Shawarma | كل شاورما — سناك فأكادير
+  نسخة v16: تحديث رابط Google Maps الجديد (e4fFjsuAEPM7sgz38) مع الحفاظ على كافة التعديلات والألوان السابقة
+============================================================ -->
+<html lang="ar" dir="rtl" id="htmlTag">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cool Shawarma | كل شاورما — الطعم اللي يجمعنا — أكادير</title>
+<meta name="description" content="سناك Cool Shawarma فأكادير — شاورما، طاكوس، أطباق وبوكس. الطعم اللي يجمعنا. التوصيل متوفر! اطلب: 0630270528">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#120707;
+    --bg2:#1d0b0b;
+    --card:#260f0f;
+    --yellow:#ffd028;
+    --orange:#ff8c1a;
+    --red:#e11d2a;
+    --text:#fff8eb;
+    --muted:#d1b8b8;
+    --green:#25d366;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+
+  header{position:fixed;top:0;width:100%;z-index:100;background:rgba(18,7,7,.96);backdrop-filter:blur(10px);border-bottom:2px solid rgba(255,208,40,.28)}
+  .nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:8px}
+  .logo{font-size:1.25rem;font-weight:900;color:var(--yellow);white-space:nowrap}
+  .logo span{color:var(--red)}
+  .nav-links{display:flex;gap:20px;list-style:none}
+  .nav-links a{color:var(--text);text-decoration:none;font-weight:600;transition:.2s;font-size:.95rem}
+  .nav-links a:hover{color:var(--yellow)}
+  
+  .nav-actions{display:flex;align-items:center;gap:12px;position:relative;z-index:110}
+  .lang-btn{
+    background:linear-gradient(90deg,rgba(225,29,42,.28),rgba(255,208,40,.22));
+    border:1.5px solid var(--yellow);
+    color:var(--yellow);
+    padding:7px 14px;
+    border-radius:25px;
+    font-family:'Cairo',sans-serif;
+    font-weight:800;
+    font-size:.85rem;
+    cursor:pointer;
+    transition:.2s;
+    white-space:nowrap;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .lang-btn:active, .lang-btn:hover{background:var(--yellow);color:#1a0808}
+  .burger{display:none;font-size:1.65rem;background:none;border:none;color:var(--yellow);cursor:pointer;padding:4px 8px;-webkit-tap-highlight-color:transparent}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 60px;
+    background:radial-gradient(ellipse at 50% -10%,rgba(225,29,42,.35),rgba(255,208,40,.14) 45%,transparent 70%),var(--bg)}
+  .hero .fr{font-style:italic;color:var(--yellow);letter-spacing:2px;font-size:1rem;margin-bottom:8px;font-weight:700}
+  .hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.3}
+  .hero h1 span{background:linear-gradient(90deg,var(--yellow),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.12rem;max-width:560px;margin:16px auto 30px}
+  .btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .btn{display:inline-block;padding:14px 30px;border-radius:50px;font-weight:800;text-decoration:none;font-size:1.02rem;transition:.25s;border:none;cursor:pointer}
+  .btn-main{background:linear-gradient(90deg,var(--yellow),#ffe066);color:#1a0808;box-shadow:0 8px 25px rgba(255,208,40,.35)}
+  .btn-main:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(255,208,40,.5)}
+  .btn-ghost{border:2px solid var(--red);background:rgba(225,29,42,.18);color:var(--yellow)}
+  .btn-ghost:hover{background:var(--red);color:#fff}
+
+  section{max-width:1100px;margin:auto;padding:80px 20px}
+  .sec-title{text-align:center;font-size:2rem;font-weight:900;margin-bottom:8px}
+  .sec-title::after{content:"";display:block;width:70px;height:4px;margin:12px auto 0;border-radius:4px;background:linear-gradient(90deg,var(--red),var(--yellow))}
+  .sec-sub{text-align:center;color:var(--muted);margin-bottom:44px}
+
+  /* العروض */
+  .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+  .offer{background:linear-gradient(160deg,var(--card),#331111);border:2px solid var(--yellow);border-radius:20px;padding:30px 20px;text-align:center;position:relative;transition:.25s}
+  .offer:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(225,29,42,.3)}
+  .offer .tag{position:absolute;top:-14px;right:20px;background:var(--red);color:var(--yellow);border:1px solid rgba(255,208,40,.4);font-weight:800;font-size:.8rem;padding:4px 16px;border-radius:20px}
+  html[dir="ltr"] .offer .tag{right:auto;left:20px}
+  .offer .em{font-size:2.8rem;margin-bottom:6px}
+  .offer h3{font-weight:800;font-size:1.15rem;margin-bottom:4px}
+  .offer .big{font-size:2.6rem;font-weight:900;color:var(--yellow);line-height:1.2;margin-top:6px}
+  .offer .big small{font-size:1rem;color:var(--muted);font-weight:600}
+
+  /* المنيو */
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+  .menu-cat{background:var(--card);border:1px solid rgba(255,208,40,.24);border-radius:18px;padding:24px;position:relative;transition:.25s}
+  .menu-cat h3{color:var(--yellow);font-weight:900;font-size:1.2rem;margin-bottom:16px;padding-bottom:10px;border-bottom:2px dashed rgba(255,208,40,.32);display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+  .popular-badge{
+    background:linear-gradient(90deg,var(--red),#b9101b);
+    color:var(--yellow);
+    border:1px solid rgba(255,208,40,.4);
+    font-size:.75rem;
+    font-weight:900;
+    padding:3px 12px;
+    border-radius:20px;
+    letter-spacing:.5px;
+    box-shadow:0 4px 12px rgba(225,29,42,.4);
+  }
+
+  .menu-cat.box-special{
+    background:linear-gradient(145deg,#2e1010,#1c0a0a);
+    border:1.5px solid rgba(255,208,40,.6);
+  }
+  .box-bowl-icon{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#3a1414,#120505);
+    border:2px solid var(--yellow);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.45rem;
+    margin-bottom:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,.45);
+  }
+
+  .row{display:flex;align-items:baseline;gap:8px;padding:7px 0}
+  .row .n{font-weight:700}
+  .row .d{flex:1;border-bottom:2px dotted rgba(255,255,255,.18)}
+  .row .p{font-weight:900;color:var(--yellow);white-space:nowrap}
+
+  /* علاش نحن */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+  .feat{background:var(--bg2);border-radius:18px;padding:28px;text-align:center;border:1px solid rgba(255,208,40,.14)}
+  .feat .ic{font-size:2.4rem;margin-bottom:8px}
+  .feat h3{font-weight:800;margin-bottom:6px;color:var(--yellow)}
+  .feat p{color:var(--muted);font-size:.92rem}
+
+  /* معلومات */
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .info-box{background:var(--card);border-radius:18px;padding:30px;border:1px solid rgba(255,208,40,.24)}
+  .info-box h3{color:var(--yellow);font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .info-box p{color:var(--muted);margin-bottom:8px}
+  .map-btn{display:inline-block;margin-top:8px;color:#1a0808;background:var(--yellow);font-weight:800;padding:10px 24px;border-radius:30px;text-decoration:none}
+
+  .contact{text-align:center}
+  .contact .btn-wa{background:var(--green);color:#fff;box-shadow:0 8px 25px rgba(37,211,102,.35)}
+  .contact .btn-wa:hover{transform:translateY(-3px)}
+  .phone{font-size:1.3rem;font-weight:800;color:var(--text);display:block;margin:16px 0;text-decoration:none}
+  .socials{display:flex;gap:14px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+  .soc{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:30px;background:var(--card);border:1px solid rgba(255,208,40,.35);color:var(--text);text-decoration:none;font-weight:700;transition:.2s}
+  .soc:hover{background:var(--yellow);color:#1a0808}
+
+  footer{background:var(--bg2);text-align:center;padding:26px 20px;color:var(--muted);font-size:.9rem;border-top:2px solid rgba(225,29,42,.3)}
+  footer b{color:var(--yellow)}
+
+  .wa-float{position:fixed;bottom:22px;left:22px;z-index:99;width:58px;height:58px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.45);text-decoration:none;font-size:1.8rem;transition:.25s}
+  html[dir="ltr"] .wa-float{left:auto;right:22px}
+  .wa-float:hover{transform:scale(1.1)}
+
+  @media(max-width:760px){
+    .nav-links{position:fixed;top:60px;right:0;width:100%;background:var(--bg2);flex-direction:column;padding:20px;gap:16px;transform:translateY(-150%);transition:.3s;border-bottom:1px solid rgba(255,208,40,.25);z-index:95}
+    .nav-links.open{transform:translateY(0)}
+    .burger{display:block}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">🌯 COOL <span>SHAWARMA</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" onclick="closeMenu()" data-ar="الرئيسية" data-fr="Accueil">الرئيسية</a></li>
+      <li><a href="#offers" onclick="closeMenu()" data-ar="العروض" data-fr="Les Offres">العروض</a></li>
+      <li><a href="#menu" onclick="closeMenu()" data-ar="المنيو" data-fr="Menu">المنيو</a></li>
+      <li><a href="#about" onclick="closeMenu()" data-ar="علينا" data-fr="3lina">علينا</a></li>
+      <li><a href="#info" onclick="closeMenu()" data-ar="اللوكاسيون" data-fr="Localisation">اللوكاسيون</a></li>
+      <li><a href="#contact" onclick="closeMenu()" data-ar="تواصل معنا" data-fr="Contact">تواصل معنا</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="lang-btn" id="langToggle" onclick="toggleLang()">🌐 Fr / Darija</button>
+      <button type="button" class="burger" id="burgerBtn" onclick="toggleMenu()">☰</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="fr">~ Le goût qui rassemble ~</div>
+  <h1 id="heroTitle">كل <span>شاورما</span></h1>
+  <p data-ar="الطعم اللي يجمعنا! شاورما، طاكوس، أطباق وبوكس — كلشي طازج، كلشي بنين. اطلب دابا والتوصيل متوفر فأكادير!"
+     data-fr="L'banna li katjma3na! Chawarma, Tacos, Plats w Box — kolchi frais, kolchi bnine. Commande daba w livraison kayna f Agadir!">
+     الطعم اللي يجمعنا! شاورما، طاكوس، أطباق وبوكس — كلشي طازج، كلشي بنين. اطلب دابا والتوصيل متوفر فأكادير!
+  </p>
+  <div class="btns">
+    <a href="#menu" class="btn btn-main" data-ar="🍽️ شوف المنيو" data-fr="🍽️ Chouf l'Menu">🍽️ شوف المنيو</a>
+    <a href="https://wa.me/212630270528" class="btn btn-ghost" target="_blank" data-ar="📱 اطلب: 0630270528" data-fr="📱 Commande: 0630270528">📱 اطلب: 0630270528</a>
+  </div>
+</section>
+
+<!-- ======= العروض ======= -->
+<section id="offers">
+  <h2 class="sec-title" data-ar="🔥 عروض خاصة — مزال مستمرة!" data-fr="🔥 Offres Spéciales — Mazal khdamin!">🔥 عروض خاصة — مزال مستمرة!</h2>
+  <p class="sec-sub" data-ar="اطلب دابا وخلّي الباقي علينا!" data-fr="Commande daba w khalli lba9i 3lina!">اطلب دابا وخلّي الباقي علينا!</p>
+  <div class="offers">
+    <div class="offer">
+      <span class="tag" data-ar="عرض" data-fr="Offre">عرض</span>
+      <div class="em">🥙</div>
+      <h3 data-ar="سندويش شاورما" data-fr="Sandwich Chawarma">سندويش شاورما</h3>
+      <div class="big">15 <small data-ar="درهم" data-fr="DH">درهم</small></div>
+    </div>
+    <div class="offer">
+      <span class="tag" data-ar="عرض" data-fr="Offre">عرض</span>
+      <div class="em">🌯</div>
+      <h3 data-ar="شاورما دوبل" data-fr="Chawarma Double">شاورما دوبل</h3>
+      <div class="big">25 <small data-ar="درهم" data-fr="DH">درهم</small></div>
+    </div>
+    <div class="offer">
+      <span class="tag" data-ar="عرض خاص" data-fr="Offre Spéciale">عرض خاص</span>
+      <div class="em">🎉</div>
+      <h3 data-ar="4 شاورما" data-fr="4 Chawarma">4 شاورما</h3>
+      <div class="big">50 <small data-ar="درهم فقط!" data-fr="DH ghir!">درهم فقط!</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= المنيو ======= -->
+<section id="menu">
+  <h2 class="sec-title" data-ar="المنيو" data-fr="L'Menu">المنيو</h2>
+  <p class="sec-sub">الطعم اللي يجمعنا — Le goût qui rassemble</p>
+  <div class="menu-grid">
+
+    <div class="menu-cat">
+      <h3>
+        <span data-ar="🌯 شاورما" data-fr="🌯 Chawarma">🌯 شاورما</span>
+        <span class="popular-badge" data-ar="🔥 الأكثر طلباً" data-fr="🔥 Top Vente">🔥 الأكثر طلباً</span>
+      </h3>
+      <div class="row"><span class="n" data-ar="شاورما عادية" data-fr="Chawarma Normale">شاورما عادية</span><span class="d"></span><span class="p" data-ar="15 درهم" data-fr="15 DH">15 درهم</span></div>
+      <div class="row"><span class="n" data-ar="شاورما فروماج وفريت" data-fr="Chawarma Fromage et Frites">شاورما فروماج وفريت</span><span class="d"></span><span class="p" data-ar="24 درهم" data-fr="24 DH">24 درهم</span></div>
+      <div class="row"><span class="n" data-ar="شاورما فريت" data-fr="Chawarma Frites">شاورما فريت</span><span class="d"></span><span class="p" data-ar="22 درهم" data-fr="22 DH">22 درهم</span></div>
+      <div class="row"><span class="n" data-ar="شاورما دوبل" data-fr="Chawarma Double">شاورما دوبل</span><span class="d"></span><span class="p" data-ar="25 درهم" data-fr="25 DH">25 درهم</span></div>
+      <div class="row"><span class="n" data-ar="شاورما دوبل فريت" data-fr="Chawarma Double Frites">شاورما دوبل فريت</span><span class="d"></span><span class="p" data-ar="32 درهم" data-fr="32 DH">32 درهم</span></div>
+    </div>
+
+    <div class="menu-cat">
+      <h3><span data-ar="🌮 طاكوس" data-fr="🌮 Tacos">🌮 طاكوس</span></h3>
+      <div class="row"><span class="n" data-ar="طاكوس شاورما" data-fr="Tacos Chawarma">طاكوس شاورما</span><span class="d"></span><span class="p" data-ar="35 درهم" data-fr="35 DH">35 درهم</span></div>
+      <div class="row"><span class="n" data-ar="طاكوس كريسبي" data-fr="Tacos Crispy">طاكوس كريسبي</span><span class="d"></span><span class="p" data-ar="40 درهم" data-fr="40 DH">40 درهم</span></div>
+      <div class="row"><span class="n" data-ar="طاكوس ميكست" data-fr="Tacos Mixte">طاكوس ميكست</span><span class="d"></span><span class="p" data-ar="45 درهم" data-fr="45 DH">45 درهم</span></div>
+    </div>
+
+    <div class="menu-cat">
+      <h3><span data-ar="🍽️ الأطباق" data-fr="🍽️ Les Plats">🍽️ الأطباق</span></h3>
+      <div class="row"><span class="n" data-ar="طبق شاورما" data-fr="Plat Chawarma">طبق شاورما</span><span class="d"></span><span class="p" data-ar="50 درهم" data-fr="50 DH">50 درهم</span></div>
+      <div class="row"><span class="n" data-ar="طبق عربي شاورما" data-fr="Plat Arabi Chawarma">طبق عربي شاورما</span><span class="d"></span><span class="p" data-ar="45 درهم" data-fr="45 DH">45 درهم</span></div>
+      <div class="row"><span class="n" data-ar="طبق كريسبي" data-fr="Plat Crispy">طبق كريسبي</span><span class="d"></span><span class="p" data-ar="45 درهم" data-fr="45 DH">45 درهم</span></div>
+      <div class="row"><span class="n" data-ar="طبق رويال" data-fr="Plat Royal">طبق رويال</span><span class="d"></span><span class="p" data-ar="60 درهم" data-fr="60 DH">60 درهم</span></div>
+    </div>
+
+    <!-- كارت البوكس -->
+    <div class="menu-cat box-special">
+      <h3><span data-ar="🥗 بوكس" data-fr="🥗 Box">🥗 بوكس</span></h3>
+      <div class="box-bowl-icon">🍲</div>
+      <div class="row"><span class="n" data-ar="بوكس كريسبي" data-fr="Box Crispy">بوكس كريسبي</span><span class="d"></span><span class="p" data-ar="35 درهم" data-fr="35 DH">35 درهم</span></div>
+      <div class="row"><span class="n" data-ar="بوكس شاورما" data-fr="Box Chawarma">بوكس شاورما</span><span class="d"></span><span class="p" data-ar="40 درهم" data-fr="40 DH">40 درهم</span></div>
+      <div class="row"><span class="n" data-ar="بوكس ميكست" data-fr="Box Mixte">بوكس ميكست</span><span class="d"></span><span class="p" data-ar="45 درهم" data-fr="45 DH">45 درهم</span></div>
+      <div class="row"><span class="n" data-ar="بوكس رويال" data-fr="Box Royal">بوكس رويال</span><span class="d"></span><span class="p" data-ar="45 درهم" data-fr="45 DH">45 درهم</span></div>
+    </div>
+
+    <div class="menu-cat">
+      <h3><span data-ar="🥤 مشروبات" data-fr="🥤 Boissons">🥤 مشروبات</span></h3>
+      <div class="row"><span class="n" data-ar="حامض" data-fr="Jus Citron (7amed)">حامض</span><span class="d"></span><span class="p" data-ar="7 درهم" data-fr="7 DH">7 درهم</span></div>
+      <div class="row"><span class="n" data-ar="خيار" data-fr="Jus Concombre (Khyar)">خيار</span><span class="d"></span><span class="p" data-ar="8 درهم" data-fr="8 DH">8 درهم</span></div>
+      <div class="row"><span class="n" data-ar="صودا" data-fr="Soda">صودا</span><span class="d"></span><span class="p" data-ar="7 درهم" data-fr="7 DH">7 درهم</span></div>
+    </div>
+
+    <div class="menu-cat">
+      <h3><span data-ar="➕ إضافات" data-fr="➕ Suppléments">➕ إضافات</span></h3>
+      <div class="row"><span class="n" data-ar="فروماج" data-fr="Fromage">فروماج</span><span class="d"></span><span class="p" data-ar="2 درهم" data-fr="2 DH">2 درهم</span></div>
+      <div class="row"><span class="n" data-ar="فريت" data-fr="Frites">فريت</span><span class="d"></span><span class="p" data-ar="7 درهم" data-fr="7 DH">7 درهم</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======= علينا ======= -->
+<section id="about">
+  <h2 class="sec-title" data-ar="علاش Cool Shawarma؟" data-fr="3lach Cool Shawarma?">علاش Cool Shawarma؟</h2>
+  <p class="sec-sub" data-ar="حيت الطعم اللي كيجمعنا ماشي كيجمع أي حد" data-fr="Hit l'banna li katjma3na machi bhal ay wahd">حيت الطعم اللي كيجمعنا ماشي كيجمع أي حد</p>
+  <div class="features">
+    <div class="feat"><div class="ic">🍞</div><h3 data-ar="خبز طازج" data-fr="Khobz Frais">خبز طازج</h3><p data-ar="كيتصايب كل نهار وكيتحمر فبلاصة" data-fr="Kitsayb kol nhar w kit7ammar f blassa">كيتصايب كل نهار وكيتحمر فبلاصة</p></div>
+    <div class="feat"><div class="ic">🌶️</div><h3 data-ar="صلصات خاصة" data-fr="Sauces Spéciales">صلصات خاصة</h3><p data-ar="الوصفة السرية ديال الدار" data-fr="L'wasfa serriya dyal dar">الوصفة السرية ديال الدار</p></div>
+    <div class="feat"><div class="ic">✅</div><h3 data-ar="جودة عالية" data-fr="Qualité Top">جودة عالية</h3><p data-ar="مكونات طازة ونظافة فالخدمة" data-fr="Makla n9iya w qualité 3alya">مكونات طازة ونظافة فالخدمة</p></div>
+    <div class="feat"><div class="ic">🛵</div><h3 data-ar="توصيل سريع" data-fr="Livraison Rapide">توصيل سريع</h3><p data-ar="التوصيل متوفر فأكادير" data-fr="Livraison kayna f Agadir">التوصيل متوفر فأكادير</p></div>
+  </div>
+</section>
+
+<!-- ======= المعلومات ======= -->
+<section id="info">
+  <h2 class="sec-title" data-ar="فين كاينين وفوقاش؟" data-fr="Fin kaynin w fo9ach?">فين كاينين وفوقاش؟</h2>
+  <p class="sec-sub" data-ar="مرحبا بيك فأي وقت" data-fr="Marhba bik f ay wa9t">مرحبا بيك فأي وقت</p>
+  <div class="info-grid">
+    <div class="info-box">
+      <h3 data-ar="📍 العنوان" data-fr="📍 Adresse">📍 العنوان</h3>
+      <p>Résidence Afoud، رقم 117</p>
+      <p data-ar="أكادير 80000" data-fr="Agadir 80000">أكادير 80000</p>
+      <a class="map-btn" href="https://maps.app.goo.gl/e4fFjsuAEPM7sgz38?g_st=ic" target="_blank" data-ar="افتح فـ Google Maps" data-fr="7al f Google Maps">افتح فـ Google Maps</a>
+    </div>
+    <div class="info-box">
+      <h3 data-ar="🕒 ساعات العمل" data-fr="🕒 Horaires d'ouverture">🕒 ساعات العمل</h3>
+      <p data-ar="كل نهار: 12:00 ظهراً - 02:00 ليلاً" data-fr="Kol nhar: 12:00 - 02:00">كل نهار: 12:00 ظهراً - 02:00 ليلاً</p>
+      <p data-ar="الجمعة: 13:00 ظهراً - 02:00 ليلاً" data-fr="Joumou3a: 13:00 - 02:00">الجمعة: 13:00 ظهراً - 02:00 ليلاً</p>
+    </div>
+    <div class="info-box">
+      <h3 data-ar="🛵 التوصيل" data-fr="🛵 Livraison">🛵 التوصيل</h3>
+      <p data-ar="التوصيل متوفر فأكادير!" data-fr="Livraison disponible f Agadir!">التوصيل متوفر فأكادير!</p>
+      <p><span data-ar="للطلب والتوصيل: " data-fr="L'commande w livraison: ">للطلب والتوصيل: </span><b dir="ltr">0630270528</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= تواصل ======= -->
+<section id="contact" class="contact">
+  <h2 class="sec-title" data-ar="تواصل معنا" data-fr="Twasel m3ana">تواصل معنا</h2>
+  <p class="sec-sub" data-ar="عندك طلب؟ مرحبا بيك — اطلب دابا وخلّي الباقي علينا!" data-fr="3andek chi commande? Marhba bik — commande daba w khalli lba9i 3lina!">عندك طلب؟ مرحبا بيك — اطلب دابا وخلّي الباقي علينا!</p>
+  <a class="btn btn-wa" href="https://wa.me/212630270528" target="_blank" data-ar="💬 كلّمنا فـ واتساب" data-fr="💬 Dwez m3ana f WhatsApp">💬 كلّمنا فـ واتساب</a>
+  <a class="phone" href="tel:+212630270528" dir="ltr">📞 0630270528</a>
+  <div class="socials">
+    <a class="soc" href="https://instagram.com/cool_shawarma" target="_blank">📸 Instagram — cool_shawarma</a>
+    <a class="soc" href="https://tiktok.com/@coolshawarma1" target="_blank">🎵 TikTok — @coolshawarma1</a>
+    <a class="soc" href="https://facebook.com/CoolShawarma" target="_blank">👍 Facebook — CoolShawarma</a>
+  </div>
+</section>
+
+<footer>© 2026 <b>Cool Shawarma | كل شاورما</b> — Snack Cool, Agadir | Le goût qui rassemble 🌯</footer>
+
+<a class="wa-float" href="https://wa.me/212630270528" target="_blank" aria-label="واتساب">💬</a>
+
+<script>
+  var currentLang = 'ar';
+
+  function toggleLang() {
+    currentLang = (currentLang === 'ar') ? 'fr' : 'ar';
+    var htmlTag = document.getElementById('htmlTag');
+    var langBtn = document.getElementById('langToggle');
+    var heroTitle = document.getElementById('heroTitle');
+
+    if (currentLang === 'fr') {
+      htmlTag.setAttribute('lang', 'fr');
+      htmlTag.setAttribute('dir', 'ltr');
+      langBtn.textContent = '🌐 الدارجة (عربي)';
+      heroTitle.innerHTML = 'Cool <span>Shawarma</span>';
+    } else {
+      htmlTag.setAttribute('lang', 'ar');
+      htmlTag.setAttribute('dir', 'rtl');
+      langBtn.textContent = '🌐 Fr / Darija';
+      heroTitle.innerHTML = 'كل <span>شاورما</span>';
+    }
+
+    var elements = document.querySelectorAll('[data-ar]');
+    for (var i = 0; i < elements.length; i++) {
+      var val = elements[i].getAttribute('data-' + currentLang);
+      if (val) {
+        elements[i].textContent = val;
+      }
+    }
+    closeMenu();
+  }
+
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function closeMenu() {
+    document.getElementById('navLinks').classList.remove('open');
+  }
+</script>
+
+</body>
+</html>
