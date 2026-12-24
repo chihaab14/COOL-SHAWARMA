@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  Cool Shawarma | كل شاورما — سناك فأكادير
+  نسخة محدثة: إضافة سلة التسوق (Panier / Cart) + الطلب عبر واتساب + دعم 3 لغات (العربية، الفرنسية، الإنجليزية)
+============================================================ -->
+<html lang="ar" dir="rtl" id="htmlTag">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cool Shawarma | كل شاورما — الطعم اللي يجمعنا — أكادير</title>
+<meta name="description" content="سناك Cool Shawarma فأكادير — شاورما، طاكوس، أطباق وبوكس. الطعم اللي يجمعنا. التوصيل متوفر! اطلب: 0630270528">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#120707;
+    --bg2:#1d0b0b;
+    --card:#260f0f;
+    --yellow:#ffd028;
+    --orange:#ff8c1a;
+    --red:#e11d2a;
+    --text:#fff8eb;
+    --muted:#d1b8b8;
+    --green:#25d366;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+
+  header{position:fixed;top:0;width:100%;z-index:100;background:rgba(18,7,7,.96);backdrop-filter:blur(10px);border-bottom:2px solid rgba(255,208,40,.28)}
+  .nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:8px}
+  .logo{font-size:1.2rem;font-weight:900;color:var(--yellow);white-space:nowrap}
+  .logo span{color:var(--red)}
+  .nav-links{display:flex;gap:18px;list-style:none}
+  .nav-links a{color:var(--text);text-decoration:none;font-weight:600;transition:.2s;font-size:.95rem}
+  .nav-links a:hover{color:var(--yellow)}
+  
+  .nav-actions{display:flex;align-items:center;gap:8px;position:relative;z-index:110}
+  .lang-select{
+    background:linear-gradient(90deg,rgba(225,29,42,.28),rgba(255,208,40,.22));
+    border:1.5px solid var(--yellow);
+    color:var(--yellow);
+    padding:6px 12px;
+    border-radius:25px;
+    font-family:'Cairo',sans-serif;
+    font-weight:800;
+    font-size:.82rem;
+    cursor:pointer;
+    outline:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .lang-select option{background:#1d0b0b;color:var(--text);font-weight:700}
+
+  .cart-nav-btn{
+    position:relative;
+    background:var(--yellow);
+    color:#1a0808;
+    border:none;
+    padding:6px 12px;
+    border-radius:25px;
+    font-family:'Cairo',sans-serif;
+    font-weight:900;
+    font-size:.85rem;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    transition:.2s;
+  }
+  .cart-nav-btn:hover{transform:scale(1.05)}
+  .cart-badge{
+    background:var(--red);
+    color:#fff;
+    font-size:.72rem;
+    font-weight:900;
+    min-width:19px;
+    height:19px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 4px;
+  }
+
+  .burger{display:none;font-size:1.65rem;background:none;border:none;color:var(--yellow);cursor:pointer;padding:4px 8px;-webkit-tap-highlight-color:transparent}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 60px;
+    background:radial-gradient(ellipse at 50% -10%,rgba(225,29,42,.35),rgba(255,208,40,.14) 45%,transparent 70%),var(--bg)}
+
+  .rotisserie-showcase{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    background:linear-gradient(90deg,rgba(225,29,42,.25),rgba(38,15,15,.95),rgba(255,208,40,.18));
+    border:2px solid rgba(255,208,40,.55);
+    border-radius:999px;
+    padding:10px 22px;
+    margin-bottom:20px;
+    box-shadow:0 10px 28px rgba(225,29,42,.28);
+  }
+  .rotisserie-icon{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:linear-gradient(145deg,var(--red),#8f0d16);
+    border:2px solid var(--yellow);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.8rem;
+    box-shadow:0 4px 14px rgba(0,0,0,.45);
+    flex-shrink:0;
+  }
+  .rotisserie-text{
+    text-align:start;
+    line-height:1.35;
+  }
+  .rotisserie-text b{
+    display:block;
+    color:var(--yellow);
+    font-size:1rem;
+    font-weight:900;
+  }
+
+  .btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+  .btn{display:inline-block;padding:14px 30px;border-radius:50px;font-weight:800;text-decoration:none;font-size:1.02rem;transition:.25s;border:none;cursor:pointer}
+  .btn-main{background:linear-gradient(90deg,var(--yellow),#ffe066);color:#1a0808;box-shadow:0 8px 25px rgba(255,208,40,.35)}
+  .btn-main:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(255,208,40,.5)}
+  .btn-ghost{border:2px solid var(--red);background:rgba(225,29,42,.18);color:var(--yellow)}
+  .btn-ghost:hover{background:var(--red);color:#fff}
+
+  section{max-width:1100px;margin:auto;padding:80px 20px}
+  .sec-title{text-align:center;font-size:2rem;font-weight:900;margin-bottom:8px}
+  .sec-title::after{content:"";display:block;width:70px;height:4px;margin:12px auto 0;border-radius:4px;background:linear-gradient(90deg,var(--red),var(--yellow))}
+  .sec-sub{text-align:center;color:var(--muted);margin-bottom:44px}
+
+  /* العروض */
+  .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+  .offer{background:linear-gradient(160deg,var(--card),#331111);border:2px solid var(--yellow);border-radius:20px;padding:30px 20px;text-align:center;position:relative;transition:.25s}
+  .offer:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(225,29,42,.3)}
+  .offer .tag{position:absolute;top:-14px;right:20px;background:var(--red);color:var(--yellow);border:1px solid rgba(255,208,40,.4);font-weight:800;font-size:.8rem;padding:4px 16px;border-radius:20px}
+  html[dir="ltr"] .offer .tag{right:auto;left:20px}
+  .offer .em{font-size:2.8rem;margin-bottom:6px}
+  .offer h3{font-weight:800;font-size:1.15rem;margin-bottom:4px}
+  .offer .big{font-size:2.6rem;font-weight:900;color:var(--yellow);line-height:1.2;margin-top:6px}
+  .offer .big small{font-size:1rem;color:var(--muted);font-weight:600}
+  .offer-add-btn{
+    margin-top:14px;
+    background:var(--yellow);
+    color:#1a0808;
+    border:none;
+    padding:8px 18px;
+    border-radius:25px;
+    font-family:'Cairo',sans-serif;
+    font-weight:800;
+    font-size:.88rem;
+    cursor:pointer;
+    transition:.2s;
+  }
+  .offer-add-btn:hover{background:#ffe066;transform:scale(1.05)}
+
+  /* المنيو */
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+  .menu-cat{background:var(--card);border:1px solid rgba(255,208,40,.24);border-radius:18px;padding:24px;position:relative;transition:.25s}
+  .menu-cat h3{color:var(--yellow);font-weight:900;font-size:1.2rem;margin-bottom:16px;padding-bottom:10px;border-bottom:2px dashed rgba(255,208,40,.32);display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+  .popular-badge{
+    background:linear-gradient(90deg,var(--red),#b9101b);
+    color:var(--yellow);
+    border:1px solid rgba(255,208,40,.4);
+    font-size:.75rem;
+    font-weight:900;
+    padding:3px 12px;
+    border-radius:20px;
+    letter-spacing:.5px;
+    box-shadow:0 4px 12px rgba(225,29,42,.4);
+  }
+
+  .menu-cat.box-special{
+    background:linear-gradient(145deg,#2e1010,#1c0a0a);
+    border:1.5px solid rgba(255,208,40,.6);
+  }
+  .box-bowl-icon{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#3a1414,#120505);
+    border:2px solid var(--yellow);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.45rem;
+    margin-bottom:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,.45);
+  }
+
+  .row{display:flex;align-items:center;gap:8px;padding:8px 0}
+  .row .n{font-weight:700}
+  .row .d{flex:1;border-bottom:2px dotted rgba(255,255,255,.18)}
+  .row .p{font-weight:900;color:var(--yellow);white-space:nowrap}
+  .row .desc{width:100%;color:var(--muted);font-size:.85rem;margin-top:-6px}
+  .add-btn{
+    background:rgba(255,208,40,.14);
+    border:1.5px solid var(--yellow);
+    color:var(--yellow);
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    font-size:1.15rem;
+    font-weight:900;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    transition:.2s;
+    font-family:inherit;
+    line-height:1;
+  }
+  .add-btn:hover, .add-btn:active{background:var(--yellow);color:#1a0808;transform:scale(1.1)}
+
+  /* علاش نحن */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+  .feat{background:var(--bg2);border-radius:18px;padding:28px;text-align:center;border:1px solid rgba(255,208,40,.14)}
+  .feat .ic{font-size:2.4rem;margin-bottom:8px}
+  .feat h3{font-weight:800;margin-bottom:6px;color:var(--yellow)}
+  .feat p{color:var(--muted);font-size:.92rem}
+
+  /* معلومات */
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .info-box{background:var(--card);border-radius:18px;padding:30px;border:1px solid rgba(255,208,40,.24)}
+  .info-box h3{color:var(--yellow);font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .info-box p{color:var(--muted);margin-bottom:8px}
+  .map-btn{display:inline-block;margin-top:8px;color:#1a0808;background:var(--yellow);font-weight:800;padding:10px 24px;border-radius:30px;text-decoration:none}
+
+  .contact{text-align:center}
+  .contact .btn-wa{background:var(--green);color:#fff;box-shadow:0 8px 25px rgba(37,211,102,.35)}
+  .contact .btn-wa:hover{transform:translateY(-3px)}
+  .phone{font-size:1.3rem;font-weight:800;color:var(--text);display:block;margin:16px 0;text-decoration:none}
+  .socials{display:flex;gap:14px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+  .soc{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:30px;background:var(--card);border:1px solid rgba(255,208,40,.35);color:var(--text);text-decoration:none;font-weight:700;transition:.2s}
+  .soc:hover{background:var(--yellow);color:#1a0808}
+
+  footer{background:var(--bg2);text-align:center;padding:26px 20px;color:var(--muted);font-size:.9rem;border-top:2px solid rgba(225,29,42,.3)}
+  footer b{color:var(--yellow)}
+
+  /* Floating Buttons */
+  .wa-float{position:fixed;bottom:22px;left:22px;z-index:99;width:58px;height:58px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.45);text-decoration:none;font-size:1.8rem;transition:.25s}
+  html[dir="ltr"] .wa-float{left:auto;right:22px}
+  .wa-float:hover{transform:scale(1.1)}
+
+  .cart-float{
+    position:fixed;bottom:92px;left:22px;z-index:99;
+    width:58px;height:58px;background:var(--yellow);color:#1a0808;
+    border-radius:50%;border:2px solid var(--red);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 22px rgba(255,208,40,.45);
+    font-size:1.6rem;cursor:pointer;transition:.25s;
+  }
+  html[dir="ltr"] .cart-float{left:auto;right:22px}
+  .cart-float:hover{transform:scale(1.1)}
+  .cart-float .cart-badge{
+    position:absolute;top:-4px;right:-4px;
+    min-width:22px;height:22px;font-size:.78rem;
+  }
+
+  /* Cart Drawer / Modal */
+  .cart-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;
+    display:none;backdrop-filter:blur(4px);
+  }
+  .cart-overlay.open{display:block}
+  .cart-drawer{
+    position:fixed;top:0;right:0;height:100vh;width:100%;max-width:400px;
+    background:var(--bg2);z-index:210;
+    border-left:2px solid rgba(255,208,40,.4);
+    display:flex;flex-direction:column;
+    transform:translateX(100%);transition:.3s ease;
+    box-shadow:-10px 0 30px rgba(0,0,0,.6);
+  }
+  html[dir="ltr"] .cart-drawer{right:auto;left:0;border-left:none;border-right:2px solid rgba(255,208,40,.4);transform:translateX(-100%)}
+  .cart-drawer.open{transform:translateX(0)}
+
+  .cart-header{
+    padding:18px 20px;border-bottom:1px solid rgba(255,208,40,.25);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .cart-header h3{color:var(--yellow);font-size:1.25rem;font-weight:900}
+  .close-cart{
+    background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer;
+    padding:2px 8px;border-radius:8px;
+  }
+  .close-cart:hover{background:rgba(255,255,255,.1)}
+
+  .cart-items{
+    flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px;
+  }
+  .cart-empty{
+    text-align:center;color:var(--muted);padding:40px 10px;font-size:1rem;
+  }
+  .cart-item{
+    background:var(--card);border:1px solid rgba(255,208,40,.2);
+    border-radius:14px;padding:12px 14px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .cart-item-info{flex:1}
+  .cart-item-name{font-weight:800;font-size:.95rem;color:var(--text)}
+  .cart-item-price{font-size:.85rem;color:var(--yellow);font-weight:700}
+  .cart-qty{display:flex;align-items:center;gap:8px}
+  .qty-btn{
+    background:rgba(255,208,40,.15);border:1px solid var(--yellow);
+    color:var(--yellow);width:26px;height:26px;border-radius:50%;
+    font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  }
+  .qty-btn:hover{background:var(--yellow);color:#1a0808}
+  .qty-val{font-weight:800;min-width:18px;text-align:center}
+
+  .cart-footer{
+    padding:18px 20px;border-top:2px solid rgba(255,208,40,.25);background:#170808;
+  }
+  .cart-total-row{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:1.15rem;font-weight:900;margin-bottom:12px;
+  }
+  .cart-total-row .total-val{color:var(--yellow);font-size:1.35rem}
+  .cart-input{
+    width:100%;padding:10px 12px;border-radius:10px;
+    border:1px solid rgba(255,208,40,.35);background:var(--card);
+    color:var(--text);font-family:'Cairo',sans-serif;font-size:.9rem;
+    margin-bottom:10px;outline:none;
+  }
+  .cart-input::placeholder{color:var(--muted)}
+  .btn-wa-order{
+    width:100%;background:var(--green);color:#fff;
+    border:none;padding:13px;border-radius:50px;
+    font-family:'Cairo',sans-serif;font-weight:900;font-size:1.05rem;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 6px 20px rgba(37,211,102,.35);transition:.2s;
+  }
+  .btn-wa-order:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .btn-clear-cart{
+    width:100%;background:none;border:none;color:var(--muted);
+    font-family:'Cairo',sans-serif;font-size:.82rem;margin-top:8px;
+    cursor:pointer;text-decoration:underline;
+  }
+
+  /* Toast notification */
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+    background:var(--yellow);color:#1a0808;font-weight:900;
+    padding:10px 22px;border-radius:30px;z-index:300;
+    box-shadow:0 8px 24px rgba(0,0,0,.5);transition:.3s ease;opacity:0;
+    pointer-events:none;white-space:nowrap;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+  @media(max-width:760px){
+    .nav-links{position:fixed;top:60px;right:0;width:100%;background:var(--bg2);flex-direction:column;padding:20px;gap:16px;transform:translateY(-150%);transition:.3s;border-bottom:1px solid rgba(255,208,40,.25);z-index:95}
+    .nav-links.open{transform:translateY(0)}
+    .burger{display:block}
+    .cart-nav-btn span.txt{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">🌯 COOL <span>SHAWARMA</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" onclick="closeMenu()" data-ar="الرئيسية" data-fr="Accueil" data-en="Home">الرئيسية</a></li>
+      <li><a href="#offers" onclick="closeMenu()" data-ar="العروض" data-fr="Offres" data-en="Offers">العروض</a></li>
+      <li><a href="#menu" onclick="closeMenu()" data-ar="المنيو" data-fr="Menu" data-en="Menu">المنيو</a></li>
+      <li><a href="#about" onclick="closeMenu()" data-ar="علينا" data-fr="À propos" data-en="About">علينا</a></li>
+      <li><a href="#info" onclick="closeMenu()" data-ar="اللوكاسيون" data-fr="Localisation" data-en="Location">اللوكاسيون</a></li>
+      <li><a href="#contact" onclick="closeMenu()" data-ar="تواصل معنا" data-fr="Contact" data-en="Contact">تواصل معنا</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="cart-nav-btn" onclick="openCart()" aria-label="السلة">
+        🛒 <span class="txt" data-ar="السلة" data-fr="Panier" data-en="Cart">السلة</span>
+        <span class="cart-badge" id="navCartCount">0</span>
+      </button>
+      <select class="lang-select" id="langSelect" onchange="setLang(this.value)" aria-label="Language">
+        <option value="ar">🇲🇦 العربية</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="en">🇬🇧 English</option>
+      </select>
+      <button type="button" class="burger" id="burgerBtn" onclick="toggleMenu()">☰</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="rotisserie-showcase">
+    <div class="rotisserie-icon">🥙</div>
+    <div class="rotisserie-text">
+      <b data-ar="شاورما كطيب سخونة قدام عينيك" data-fr="Shawarma préparée chaude devant vos yeux" data-en="Hot shawarma cooked fresh before your eyes">شاورما كطيب سخونة قدام عينيك</b>
+    </div>
+  </div>
+
+  <div class="btns">
+    <a href="#menu" class="btn btn-main" data-ar="🍽️ شوف المنيو" data-fr="🍽️ Voir le Menu" data-en="🍽️ View Menu">🍽️ شوف المنيو</a>
+    <a href="https://wa.me/212630270528" class="btn btn-ghost" target="_blank" data-ar="📱 اطلب: 0630270528" data-fr="📱 Commander: 0630270528" data-en="📱 Order: 0630270528">📱 اطلب: 0630270528</a>
+  </div>
+</section>
+
+<!-- ======= العروض ======= -->
+<section id="offers">
+  <h2 class="sec-title" data-ar="🔥 عروض خاصة — مزال مستمرة!" data-fr="🔥 Offres Spéciales — Toujours en cours !" data-en="🔥 Special Offers — Still Available!">🔥 عروض خاصة — مزال مستمرة!</h2>
+  <p class="sec-sub" data-ar="اطلب دابا وخلّي الباقي علينا!" data-fr="Commandez maintenant et laissez-nous le reste !" data-en="Order now and leave the rest to us!">اطلب دابا وخلّي الباقي علينا!</p>
+  <div class="offers">
+    <div class="offer">
+      <span class="tag" data-ar="عرض" data-fr="Offre" data-en="Offer">عرض</span>
+      <div class="em">🥙</div>
+      <h3 data-ar="سندويش شاورما" data-fr="Sandwich Shawarma" data-en="Shawarma Sandwich">سندويش شاورما</h3>
+      <div class="big">15 <small data-ar="درهم" data-fr="DH" data-en="DH">درهم</small></div>
+      <button type="button" class="offer-add-btn" onclick="addToCart('offer_1', 'عرض: سندويش شاورما', 'Offre: Sandwich Shawarma', 'Offer: Shawarma Sandwich', 15)" data-ar="➕ زيد للسلة" data-fr="➕ Ajouter" data-en="➕ Add to Cart">➕ زيد للسلة</button>
+    </div>
+    <div class="offer">
+      <span class="tag" data-ar="عرض" data-fr="Offre" data-en="Offer">عرض</span>
+      <div class="em">🌯</div>
+      <h3 data-ar="شاورما دوبل" data-fr="Shawarma Double" data-en="Double Shawarma">شاورما دوبل</h3>
+      <div class="big">25 <small data-ar="درهم" data-fr="DH" data-en="DH">درهم</small></div>
+      <button type="button" class="offer-add-btn" onclick="addToCart('offer_2', 'عرض: شاورما دوبل', 'Offre: Shawarma Double', 'Offer: Double Shawarma', 25)" data-ar="➕ زيد للسلة" data-fr="➕ Ajouter" data-en="➕ Add to Cart">➕ زيد للسلة</button>
+    </div>
+    <div class="offer">
+      <span class="tag" data-ar="عرض خاص" data-fr="Offre Spéciale" data-en="Special Offer">عرض خاص</span>
+      <div class="em">🎉</div>
+      <h3 data-ar="4 شاورما" data-fr="4 Shawarma" data-en="4 Shawarmas">4 شاورما</h3>
+      <div class="big">50 <small data-ar="درهم فقط!" data-fr="DH seulement !" data-en="DH only!">درهم فقط!</small></div>
+      <button type="button" class="offer-add-btn" onclick="addToCart('offer_3', 'عرض خاص: 4 شاورما', 'Offre Spéciale: 4 Shawarma', 'Special Offer: 4 Shawarmas', 50)" data-ar="➕ زيد للسلة" data-fr="➕ Ajouter" data-en="➕ Add to Cart">➕ زيد للسلة</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======= المنيو ======= -->
+<section id="menu">
+  <h2 class="sec-title" data-ar="المنيو" data-fr="Le Menu" data-en="Our Menu">المنيو</h2>
+  <p class="sec-sub" data-ar="الطعم اللي يجمعنا — Le goût qui rassemble" data-fr="Le goût qui rassemble — The taste that brings us together" data-en="The taste that brings us together — الطعم اللي يجمعنا">الطعم اللي يجمعنا — Le goût qui rassemble</p>
+  <div class="menu-grid">
+
+    <div class="menu-cat">
+      <h3>
+        <span data-ar="🌯 شاورما" data-fr="🌯 Shawarma" data-en="🌯 Shawarma">🌯 شاورما</span>
+        <span class="popular-badge" data-ar="🔥 الأكثر طلباً" data-fr="🔥 Top Vente" data-en="🔥 Best Seller">🔥 الأكثر طلباً</span>
+      </h3>
+      <div class="row">
+        <span class="n" data-ar="شاورما عادية" data-fr="Shawarma Normale" data-en="Regular Shawarma">شاورما عادية</span>
+        <span class="d"></span>
+        <span class="p" data-ar="15 درهم" data-fr="15 DH" data-en="15 DH">15 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('sh_1', 'شاورما عادية', 'Shawarma Normale', 'Regular Shawarma', 15)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="شاورما فروماج" data-fr="Shawarma Fromage" data-en="Cheese Shawarma">شاورما فروماج</span>
+        <span class="d"></span>
+        <span class="p" data-ar="17 درهم" data-fr="17 DH" data-en="17 DH">17 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('sh_2', 'شاورما فروماج', 'Shawarma Fromage', 'Cheese Shawarma', 17)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="شاورما فريت" data-fr="Shawarma Frites" data-en="Shawarma with Fries">شاورما فريت</span>
+        <span class="d"></span>
+        <span class="p" data-ar="22 درهم" data-fr="22 DH" data-en="22 DH">22 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('sh_3', 'شاورما فريت', 'Shawarma Frites', 'Shawarma with Fries', 22)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="شاورما دوبل" data-fr="Shawarma Double" data-en="Double Shawarma">شاورما دوبل</span>
+        <span class="d"></span>
+        <span class="p" data-ar="25 درهم" data-fr="25 DH" data-en="25 DH">25 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('sh_4', 'شاورما دوبل', 'Shawarma Double', 'Double Shawarma', 25)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="شاورما دوبل فريت" data-fr="Shawarma Double Frites" data-en="Double Shawarma with Fries">شاورما دوبل فريت</span>
+        <span class="d"></span>
+        <span class="p" data-ar="32 درهم" data-fr="32 DH" data-en="32 DH">32 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('sh_5', 'شاورما دوبل فريت', 'Shawarma Double Frites', 'Double Shawarma with Fries', 32)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-cat">
+      <h3><span data-ar="🍔 خبيزة" data-fr="🍔 Khobiza" data-en="🍔 Khobiza (Pocket Bread)">🍔 خبيزة</span></h3>
+      <div class="row">
+        <span class="n" data-ar="خبيزة شاورما" data-fr="Khobiza Shawarma" data-en="Khobiza Shawarma">خبيزة شاورما</span>
+        <span class="d"></span>
+        <span class="p" data-ar="18 درهم" data-fr="18 DH" data-en="18 DH">18 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('kh_1', 'خبيزة شاورما', 'Khobiza Shawarma', 'Khobiza Shawarma', 18)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="خبيزة كريسبي" data-fr="Khobiza Crispy" data-en="Khobiza Crispy">خبيزة كريسبي</span>
+        <span class="d"></span>
+        <span class="p" data-ar="18 درهم" data-fr="18 DH" data-en="18 DH">18 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('kh_2', 'خبيزة كريسبي', 'Khobiza Crispy', 'Khobiza Crispy', 18)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="خبيزة ميكس" data-fr="Khobiza Mix" data-en="Khobiza Mix">خبيزة ميكس</span>
+        <span class="d"></span>
+        <span class="p" data-ar="20 درهم" data-fr="20 DH" data-en="20 DH">20 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('kh_3', 'خبيزة ميكس', 'Khobiza Mix', 'Khobiza Mix', 20)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-cat">
+      <h3><span data-ar="🍚 كبسة" data-fr="🍚 Kabsa" data-en="🍚 Kabsa Rice">🍚 كبسة</span></h3>
+      <div class="row">
+        <span class="n" data-ar="كبسة ميكس" data-fr="Kabsa Mix" data-en="Kabsa Mix">كبسة ميكس</span>
+        <span class="d"></span>
+        <span class="p" data-ar="38 درهم" data-fr="38 DH" data-en="38 DH">38 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('kb_1', 'كبسة ميكس', 'Kabsa Mix', 'Kabsa Mix', 38)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="كبسة شاورما" data-fr="Kabsa Shawarma" data-en="Kabsa Shawarma">كبسة شاورما</span>
+        <span class="d"></span>
+        <span class="p" data-ar="35 درهم" data-fr="35 DH" data-en="35 DH">35 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('kb_2', 'كبسة شاورما', 'Kabsa Shawarma', 'Kabsa Shawarma', 35)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="كبسة كريسبي" data-fr="Kabsa Crispy" data-en="Kabsa Crispy">كبسة كريسبي</span>
+        <span class="d"></span>
+        <span class="p" data-ar="35 درهم" data-fr="35 DH" data-en="35 DH">35 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('kb_3', 'كبسة كريسبي', 'Kabsa Crispy', 'Kabsa Crispy', 35)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-cat">
+      <h3><span data-ar="🌮 طاكوس" data-fr="🌮 Tacos" data-en="🌮 Tacos">🌮 طاكوس</span></h3>
+      <div class="row">
+        <span class="n" data-ar="طاكوس شاورما" data-fr="Tacos Shawarma" data-en="Shawarma Tacos">طاكوس شاورما</span>
+        <span class="d"></span>
+        <span class="p" data-ar="35 درهم" data-fr="35 DH" data-en="35 DH">35 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('tc_1', 'طاكوس شاورما', 'Tacos Shawarma', 'Shawarma Tacos', 35)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="طاكوس كريسبي" data-fr="Tacos Crispy" data-en="Crispy Tacos">طاكوس كريسبي</span>
+        <span class="d"></span>
+        <span class="p" data-ar="40 درهم" data-fr="40 DH" data-en="40 DH">40 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('tc_2', 'طاكوس كريسبي', 'Tacos Crispy', 'Crispy Tacos', 40)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="طاكوس ميكست" data-fr="Tacos Mixte" data-en="Mixed Tacos">طاكوس ميكست</span>
+        <span class="d"></span>
+        <span class="p" data-ar="45 درهم" data-fr="45 DH" data-en="45 DH">45 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('tc_3', 'طاكوس ميكست', 'Tacos Mixte', 'Mixed Tacos', 45)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-cat">
+      <h3><span data-ar="🍽️ الأطباق" data-fr="🍽️ Les Plats" data-en="🍽️ Plates">🍽️ الأطباق</span></h3>
+      <div class="row">
+        <span class="n" data-ar="طبق شاورما" data-fr="Plat Shawarma" data-en="Shawarma Plate">طبق شاورما</span>
+        <span class="d"></span>
+        <span class="p" data-ar="50 درهم" data-fr="50 DH" data-en="50 DH">50 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('pl_1', 'طبق شاورما', 'Plat Shawarma', 'Shawarma Plate', 50)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="طبق عربي شاورما" data-fr="Plat Arabi Shawarma" data-en="Arabic Shawarma Plate">طبق عربي شاورما</span>
+        <span class="d"></span>
+        <span class="p" data-ar="45 درهم" data-fr="45 DH" data-en="45 DH">45 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('pl_2', 'طبق عربي شاورما', 'Plat Arabi Shawarma', 'Arabic Shawarma Plate', 45)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="طبق كريسبي" data-fr="Plat Crispy" data-en="Crispy Plate">طبق كريسبي</span>
+        <span class="d"></span>
+        <span class="p" data-ar="45 درهم" data-fr="45 DH" data-en="45 DH">45 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('pl_3', 'طبق كريسبي', 'Plat Crispy', 'Crispy Plate', 45)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="طبق رويال" data-fr="Plat Royal" data-en="Royal Plate">طبق رويال</span>
+        <span class="d"></span>
+        <span class="p" data-ar="60 درهم" data-fr="60 DH" data-en="60 DH">60 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('pl_4', 'طبق رويال', 'Plat Royal', 'Royal Plate', 60)">+</button>
+      </div>
+      <div class="row"><span class="desc" data-ar="كريسبي + شاورما + رز بسمتي" data-fr="Crispy + Shawarma + Riz Basmati" data-en="Crispy + Shawarma + Basmati Rice">كريسبي + شاورما + رز بسمتي</span></div>
+    </div>
+
+    <div class="menu-cat box-special">
+      <h3><span data-ar="🥗 بوكس" data-fr="🥗 Box" data-en="🥗 Boxes">🥗 بوكس</span></h3>
+      <div class="box-bowl-icon">🍲</div>
+      <div class="row">
+        <span class="n" data-ar="بوكس كريسبي" data-fr="Box Crispy" data-en="Crispy Box">بوكس كريسبي</span>
+        <span class="d"></span>
+        <span class="p" data-ar="35 درهم" data-fr="35 DH" data-en="35 DH">35 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('bx_1', 'بوكس كريسبي', 'Box Crispy', 'Crispy Box', 35)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="بوكس شاورما" data-fr="Box Shawarma" data-en="Shawarma Box">بوكس شاورما</span>
+        <span class="d"></span>
+        <span class="p" data-ar="40 درهم" data-fr="40 DH" data-en="40 DH">40 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('bx_2', 'بوكس شاورما', 'Box Shawarma', 'Shawarma Box', 40)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="بوكس ميكست" data-fr="Box Mixte" data-en="Mixed Box">بوكس ميكست</span>
+        <span class="d"></span>
+        <span class="p" data-ar="45 درهم" data-fr="45 DH" data-en="45 DH">45 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('bx_3', 'بوكس ميكست', 'Box Mixte', 'Mixed Box', 45)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="بوكس رويال" data-fr="Box Royal" data-en="Royal Box">بوكس رويال</span>
+        <span class="d"></span>
+        <span class="p" data-ar="45 درهم" data-fr="45 DH" data-en="45 DH">45 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('bx_4', 'بوكس رويال', 'Box Royal', 'Royal Box', 45)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-cat">
+      <h3><span data-ar="🥤 مشروبات" data-fr="🥤 Boissons" data-en="🥤 Drinks">🥤 مشروبات</span></h3>
+      <div class="row">
+        <span class="n" data-ar="حامض" data-fr="Jus de Citron" data-en="Lemon Juice">حامض</span>
+        <span class="d"></span>
+        <span class="p" data-ar="7 درهم" data-fr="7 DH" data-en="7 DH">7 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('dr_1', 'عصير حامض', 'Jus de Citron', 'Lemon Juice', 7)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="خيار" data-fr="Jus de Concombre" data-en="Cucumber Juice">خيار</span>
+        <span class="d"></span>
+        <span class="p" data-ar="8 درهم" data-fr="8 DH" data-en="8 DH">8 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('dr_2', 'عصير خيار', 'Jus de Concombre', 'Cucumber Juice', 8)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="صودا" data-fr="Soda" data-en="Soda">صودا</span>
+        <span class="d"></span>
+        <span class="p" data-ar="7 درهم" data-fr="7 DH" data-en="7 DH">7 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('dr_3', 'صودا', 'Soda', 'Soda', 7)">+</button>
+      </div>
+    </div>
+
+    <div class="menu-cat">
+      <h3><span data-ar="➕ إضافات" data-fr="➕ Suppléments" data-en="➕ Extras">➕ إضافات</span></h3>
+      <div class="row">
+        <span class="n" data-ar="فروماج" data-fr="Fromage" data-en="Extra Cheese">فروماج</span>
+        <span class="d"></span>
+        <span class="p" data-ar="2 درهم" data-fr="2 DH" data-en="2 DH">2 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('ex_1', 'إضافة فروماج', 'Supplément Fromage', 'Extra Cheese', 2)">+</button>
+      </div>
+      <div class="row">
+        <span class="n" data-ar="فريت" data-fr="Frites" data-en="Side Fries">فريت</span>
+        <span class="d"></span>
+        <span class="p" data-ar="7 درهم" data-fr="7 DH" data-en="7 DH">7 درهم</span>
+        <button type="button" class="add-btn" onclick="addToCart('ex_2', 'إضافة فريت', 'Supplément Frites', 'Side Fries', 7)">+</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======= علينا ======= -->
+<section id="about">
+  <h2 class="sec-title" data-ar="علاش Cool Shawarma؟" data-fr="Pourquoi Cool Shawarma ?" data-en="Why Cool Shawarma?">علاش Cool Shawarma؟</h2>
+  <p class="sec-sub" data-ar="حيت الطعم اللي كيجمعنا ماشي كيجمع أي حد" data-fr="Parce que le goût qui nous rassemble est unique" data-en="Because the taste that brings us together is unmatched">حيت الطعم اللي كيجمعنا ماشي كيجمع أي حد</p>
+  <div class="features">
+    <div class="feat"><div class="ic">🍞</div><h3 data-ar="خبز طازج" data-fr="Pain Frais" data-en="Fresh Bread">خبز طازج</h3><p data-ar="كيتصايب كل نهار وكيتحمر فبلاصة" data-fr="Préparé chaque jour et grillé sur place" data-en="Baked daily and toasted fresh on the spot">كيتصايب كل نهار وكيتحمر فبلاصة</p></div>
+    <div class="feat"><div class="ic">🌶️</div><h3 data-ar="صلصات خاصة" data-fr="Sauces Spéciales" data-en="Special Sauces">صلصات خاصة</h3><p data-ar="الوصفة السرية ديال الدار" data-fr="La recette secrète de la maison" data-en="Our signature house secret recipe">الوصفة السرية ديال الدار</p></div>
+    <div class="feat"><div class="ic">✅</div><h3 data-ar="جودة عالية" data-fr="Haute Qualité" data-en="Top Quality">جودة عالية</h3><p data-ar="مكونات طازة ونظافة فالخدمة" data-fr="Ingrédients frais et hygiène irréprochable" data-en="Fresh ingredients and strict hygiene">مكونات طازة ونظافة فالخدمة</p></div>
+    <div class="feat"><div class="ic">🛵</div><h3 data-ar="توصيل سريع" data-fr="Livraison Rapide" data-en="Fast Delivery">توصيل سريع</h3><p data-ar="التوصيل متوفر فأكادير" data-fr="Livraison disponible à Agadir" data-en="Delivery available across Agadir">التوصيل متوفر فأكادير</p></div>
+  </div>
+</section>
+
+<!-- ======= المعلومات ======= -->
+<section id="info">
+  <h2 class="sec-title" data-ar="فين كاينين وفوقاش؟" data-fr="Où nous trouver ?" data-en="Location & Hours">فين كاينين وفوقاش؟</h2>
+  <p class="sec-sub" data-ar="مرحبا بيك فأي وقت" data-fr="Bienvenue à tout moment" data-en="You're welcome anytime">مرحبا بيك فأي وقت</p>
+  <div class="info-grid">
+    <div class="info-box">
+      <h3 data-ar="📍 العنوان" data-fr="📍 Adresse" data-en="📍 Address">📍 العنوان</h3>
+      <p>Résidence Afoud، N° 117</p>
+      <p data-ar="أكادير 80000" data-fr="Agadir 80000" data-en="Agadir 80000">أكادير 80000</p>
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=R%C3%A9sidence+Afoud+Agadir" target="_blank" data-ar="افتح فـ Google Maps" data-fr="Ouvrir dans Google Maps" data-en="Open in Google Maps">افتح فـ Google Maps</a>
+    </div>
+    <div class="info-box">
+      <h3 data-ar="🕒 ساعات العمل" data-fr="🕒 Horaires d'ouverture" data-en="🕒 Opening Hours">🕒 ساعات العمل</h3>
+      <p data-ar="كل نهار: 12:00 ظهراً - 00:00 ليلاً" data-fr="Tous les jours : 12:00 - 00:00" data-en="Daily: 12:00 PM - 12:00 AM">كل نهار: 12:00 ظهراً - 00:00 ليلاً</p>
+      <p data-ar="الجمعة: 13:00 ظهراً - 00:00 ليلاً" data-fr="Vendredi : 13:00 - 00:00" data-en="Friday: 1:00 PM - 12:00 AM">الجمعة: 13:00 ظهراً - 00:00 ليلاً</p>
+    </div>
+    <div class="info-box">
+      <h3 data-ar="🛵 التوصيل" data-fr="🛵 Livraison" data-en="🛵 Delivery">🛵 التوصيل</h3>
+      <p data-ar="التوصيل متوفر فأكادير!" data-fr="Livraison disponible à Agadir !" data-en="Delivery available in Agadir!">التوصيل متوفر فأكادير!</p>
+      <p><span data-ar="للطلب والتوصيل: " data-fr="Pour commander : " data-en="To order: ">للطلب والتوصيل: </span><b dir="ltr">0630270528</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= تواصل ======= -->
+<section id="contact" class="contact">
+  <h2 class="sec-title" data-ar="تواصل معنا" data-fr="Contactez-nous" data-en="Contact Us">تواصل معنا</h2>
+  <p class="sec-sub" data-ar="عندك طلب؟ مرحبا بيك — اطلب دابا وخلّي الباقي علينا!" data-fr="Une commande ? Bienvenue — commandez et laissez-nous le reste !" data-en="Ready to order? Welcome — order now and leave the rest to us!">عندك طلب؟ مرحبا بيك — اطلب دابا وخلّي الباقي علينا!</p>
+  <a class="btn btn-wa" href="https://wa.me/212630270528" target="_blank" data-ar="💬 كلّمنا فـ واتساب" data-fr="💬 Écrivez-nous sur WhatsApp" data-en="💬 Chat on WhatsApp">💬 كلّمنا فـ واتساب</a>
+  <a class="phone" href="tel:+212630270528" dir="ltr">📞 0630270528</a>
+  <div class="socials">
+    <a class="soc" href="https://instagram.com/cool_shawarma" target="_blank">📸 Instagram — cool_shawarma</a>
+    <a class="soc" href="https://tiktok.com/@coolshawarma1" target="_blank">🎵 TikTok — @coolshawarma1</a>
+    <a class="soc" href="https://facebook.com/CoolShawarma" target="_blank">👍 Facebook — CoolShawarma</a>
+  </div>
+</section>
+
+<footer>© 2026 <b>Cool Shawarma | كل شاورما</b> — Snack Cool, Agadir | Le goût qui rassemble 🌯</footer>
+
+<!-- Floating Buttons -->
+<button type="button" class="cart-float" onclick="openCart()" aria-label="السلة">
+  🛒
+  <span class="cart-badge" id="floatCartCount">0</span>
+</button>
+<a class="wa-float" href="https://wa.me/212630270528" target="_blank" aria-label="واتساب">💬</a>
+
+<!-- Cart Drawer -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3 data-ar="🛒 سلة التقدية" data-fr="🛒 Votre Panier" data-en="🛒 Your Cart">🛒 سلة التقدية</h3>
+    <button type="button" class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItemsContainer">
+    <div class="cart-empty" data-ar="السلة خاوية! زيد الماكلة اللي بغيتي من المنيو." data-fr="Votre panier est vide ! Ajoutez vos plats depuis le menu." data-en="Your cart is empty! Add items from the menu.">السلة خاوية! زيد الماكلة اللي بغيتي من المنيو.</div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span data-ar="المجموع:" data-fr="Total :" data-en="Total:">المجموع:</span>
+      <span class="total-val" id="cartTotalVal">0 DH</span>
+    </div>
+    <input type="text" id="custName" class="cart-input" placeholder="السمية ديالك (اختياري)" data-ph-ar="السمية ديالك (اختياري)" data-ph-fr="Votre nom (optionnel)" data-ph-en="Your name (optional)">
+    <input type="text" id="custAddress" class="cart-input" placeholder="العنوان / الحي (إلا بغيتي التوصيل)" data-ph-ar="العنوان / الحي (إلا بغيتي التوصيل)" data-ph-fr="Adresse / Quartier (pour livraison)" data-ph-en="Address / Neighborhood (for delivery)">
+    <button type="button" class="btn-wa-order" onclick="sendWhatsAppOrder()">
+      <span data-ar="💬 أرسل الطلب عبر واتساب" data-fr="💬 Commander sur WhatsApp" data-en="💬 Order via WhatsApp">💬 أرسل الطلب عبر واتساب</span>
+    </button>
+    <button type="button" class="btn-clear-cart" onclick="clearCart()" data-ar="مسح السلة" data-fr="Vider le panier" data-en="Clear cart">مسح السلة</button>
+  </div>
+</aside>
+
+<div class="toast" id="toastMsg"></div>
+
+<script>
+  var currentLang = 'ar';
+  var cart = [];
+
+  var uiText = {
+    ar: {
+      empty: 'السلة خاوية! زيد الماكلة اللي بغيتي من المنيو.',
+      added: '✅ تزاد للسلة!',
+      currency: 'درهم',
+      waIntro: 'السلام عليكم Cool Shawarma، بغيت نكوموندي هادشي:',
+      waTotal: 'المجموع:',
+      waName: 'السمية:',
+      waAddr: 'العنوان:',
+      waEmptyAlert: 'زيد شي حاجة للسلة بعدا باش تكوموندي!'
+    },
+    fr: {
+      empty: 'Votre panier est vide ! Ajoutez vos plats depuis le menu.',
+      added: '✅ Ajouté au panier !',
+      currency: 'DH',
+      waIntro: 'Bonjour Cool Shawarma, je souhaite commander :',
+      waTotal: 'Total :',
+      waName: 'Nom :',
+      waAddr: 'Adresse :',
+      waEmptyAlert: 'Ajoutez d'abord des articles à votre panier !'
+    },
+    en: {
+      empty: 'Your cart is empty! Add items from the menu.',
+      added: '✅ Added to cart!',
+      currency: 'DH',
+      waIntro: 'Hello Cool Shawarma, I would like to order:',
+      waTotal: 'Total:',
+      waName: 'Name:',
+      waAddr: 'Address:',
+      waEmptyAlert: 'Please add some items to your cart first!'
+    }
+  };
+
+  function setLang(lang) {
+    currentLang = lang;
+    var htmlTag = document.getElementById('htmlTag');
+    if (lang === 'ar') {
+      htmlTag.setAttribute('lang', 'ar');
+      htmlTag.setAttribute('dir', 'rtl');
+    } else {
+      htmlTag.setAttribute('lang', lang);
+      htmlTag.setAttribute('dir', 'ltr');
+    }
+
+    var elements = document.querySelectorAll('[data-ar]');
+    for (var i = 0; i < elements.length; i++) {
+      var val = elements[i].getAttribute('data-' + lang);
+      if (val) elements[i].textContent = val;
+    }
+
+    var inputs = document.querySelectorAll('[data-ph-ar]');
+    for (var j = 0; j < inputs.length; j++) {
+      var ph = inputs[j].getAttribute('data-ph-' + lang);
+      if (ph) inputs[j].setAttribute('placeholder', ph);
+    }
+
+    renderCart();
+    closeMenu();
+  }
+
+  function addToCart(id, nameAr, nameFr, nameEn, price) {
+    var existing = cart.find(function(item) { return item.id === id; });
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ id: id, ar: nameAr, fr: nameFr, en: nameEn, price: price, qty: 1 });
+    }
+    renderCart();
+    showToast(uiText[currentLang].added);
+  }
+
+  function changeQty(id, delta) {
+    var item = cart.find(function(i) { return i.id === id; });
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) {
+      cart = cart.filter(function(i) { return i.id !== id; });
+    }
+    renderCart();
+  }
+
+  function clearCart() {
+    cart = [];
+    renderCart();
+  }
+
+  function renderCart() {
+    var container = document.getElementById('cartItemsContainer');
+    var navCount = document.getElementById('navCartCount');
+    var floatCount = document.getElementById('floatCartCount');
+    var totalEl = document.getElementById('cartTotalVal');
+
+    var totalQty = 0;
+    var totalPrice = 0;
+    for (var i = 0; i < cart.length; i++) {
+      totalQty += cart[i].qty;
+      totalPrice += cart[i].price * cart[i].qty;
+    }
+
+    navCount.textContent = totalQty;
+    floatCount.textContent = totalQty;
+    totalEl.textContent = totalPrice + ' ' + uiText[currentLang].currency;
+
+    if (cart.length === 0) {
+      container.innerHTML = '<div class="cart-empty">' + uiText[currentLang].empty + '</div>';
+      return;
+    }
+
+    var html = '';
+    for (var k = 0; k < cart.length; k++) {
+      var it = cart[k];
+      var name = it[currentLang] || it.ar;
+      var lineTotal = it.price * it.qty;
+      html += '<div class="cart-item">' +
+        '<div class="cart-item-info">' +
+          '<div class="cart-item-name">' + name + '</div>' +
+          '<div class="cart-item-price">' + it.price + ' ' + uiText[currentLang].currency + ' × ' + it.qty + ' = ' + lineTotal + ' ' + uiText[currentLang].currency + '</div>' +
+        '</div>' +
+        '<div class="cart-qty">' +
+          '<button type="button" class="qty-btn" onclick="changeQty(\'' + it.id + '\', -1)">−</button>' +
+          '<span class="qty-val">' + it.qty + '</span>' +
+          '<button type="button" class="qty-btn" onclick="changeQty(\'' + it.id + '\', 1)">+</button>' +
+        '</div>' +
+      '</div>';
+    }
+    container.innerHTML = html;
+  }
+
+  function sendWhatsAppOrder() {
+    if (cart.length === 0) {
+      showToast(uiText[currentLang].waEmptyAlert);
+      return;
+    }
+    var t = uiText[currentLang];
+    var msg = t.waIntro + '\n\n';
+    var total = 0;
+    for (var i = 0; i < cart.length; i++) {
+      var it = cart[i];
+      var lineTotal = it.price * it.qty;
+      total += lineTotal;
+      msg += '• ' + it.qty + 'x ' + it[currentLang] + ' — ' + lineTotal + ' ' + t.currency + '\n';
+    }
+    msg += '\n💰 ' + t.waTotal + ' ' + total + ' ' + t.currency;
+
+    var name = document.getElementById('custName').value.trim();
+    var addr = document.getElementById('custAddress').value.trim();
+    if (name) msg += '\n👤 ' + t.waName + ' ' + name;
+    if (addr) msg += '\n📍 ' + t.waAddr + ' ' + addr;
+
+    var url = 'https://wa.me/212630270528?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank');
+  }
+
+  function openCart() {
+    document.getElementById('cartOverlay').classList.add('open');
+    document.getElementById('cartDrawer').classList.add('open');
+  }
+
+  function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.getElementById('cartDrawer').classList.remove('open');
+  }
+
+  var toastTimer;
+  function showToast(text) {
+    var toast = document.getElementById('toastMsg');
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      toast.classList.remove('show');
+    }, 1800);
+  }
+
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function closeMenu() {
+    document.getElementById('navLinks').classList.remove('open');
+  }
+</script>
+
+</body>
+</html>
